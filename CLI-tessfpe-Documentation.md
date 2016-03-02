@@ -1,6 +1,6 @@
 The following documents how to use the Observatory Simulator with the `tessfpe` python module and its associated command line tools. This software can be found at:
 
-[https://github.com/TESScience/FPE/](https://github.com/TESScience/FPE/)
+[https://github.com/TESScience/tessfpe/](https://github.com/TESScience/tessfpe/)
 
 ## Installation
 
@@ -15,17 +15,8 @@ The only things that must be installed on the platform prior to using this softw
 To install in a sandboxed environment, run the following commands at command line:
 
 ```
-# git clone https://github.com/TESScience/FPE.git
-# make -C FPE install_testsuite
-```
-
-You might want to use a particular branch, such as `development` or `FPE-6.2-devel`.  If you want to install using a particular branch, type:
-
-```
-# git clone https://github.com/TESScience/FPE.git
-# cd FPE
-# git fetch origin <branch name>
-# make install_testsuite
+# git clone https://github.com/TESScience/tessfpe.git
+# make -C tessfpe install_testsuite
 ```
 
 Installation will take some time, since `tessfpe` depends on [numpy](http://www.numpy.org/) and [pandas](http://pandas.pydata.org/) which require compilation.
@@ -206,7 +197,7 @@ optional arguments:
 
 This script loads a sequencer program to the DHU, written in the sequencer *Domain Specific Language* (DSL).
 
-See the [Sequencer Domain Specific Language Tutorial](https://github.com/TESScience/FPE/wiki/Sequencer-Domain-Specific-Language-Tutorial).
+See the [Sequencer Domain Specific Language Tutorial](https://github.com/TESScience/tessfpe/wiki/Sequencer-Domain-Specific-Language-Tutorial).
 
 Example Usage:
 
