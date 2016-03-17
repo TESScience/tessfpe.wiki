@@ -156,43 +156,6 @@ optional arguments:
   --sort                Sort the housekeeping channels
 ```
 
-### `digital_house_keeping`
-
-This returns the *digital* housekeeping as reported by the on-board FPGA.
-
-Example Usage:
-
-```
-# digital_house_keeping
-{
-    "charge_pump_ena": 1,
-    "cmd_sbit_err_cnt": 0,
-    "force_status": 0,
-    "frames_xmt": 1,
-    "hsk_samples_per_frame": 32,
-    "hsk_sbit_err_cnt": 0,
-    "hsk_time_btn_samples": 5000,
-    "hsk_time_conv": 16,
-    "hsk_total_samples": 128,
-    "leds_off": 0,
-    "prg_fs_ptr": 0,
-    "seq_sbit_err_cnt": 0,
-    "test_mode": 0,
-    "version": 2004
-}
-```
-
-```
-digital_house_keeping --help
-usage: digital_house_keeping [-h] [--FPE-number [N]]
-
-Get the digital housekeeping data
-
-optional arguments:
-  -h, --help        show this help message and exit
-  --FPE-number [N]  which FPE to use
-```
-
 ### `upload_fpe_program`
 
 This script loads a sequencer program to the DHU, written in the sequencer *Domain Specific Language* (DSL).
