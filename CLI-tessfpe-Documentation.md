@@ -82,9 +82,9 @@ Example Usage:
 
 ```
 # load_wrapper 6.1.5
-Wrapper version 6.1.5 has successfully been loaded ✓
+Wrapper version 6.1.5 has successfully been loaded ok
 # load_wrapper 6.1.5
-Housekeeping reports sane values for reference voltages, *NOT* loading wrapper ✓
+Housekeeping reports sane values for reference voltages, *NOT* loading wrapper ok
 ```
 
 ```
