@@ -26,7 +26,7 @@ Installation will take some time, since `tessfpe` depends on [numpy](http://www.
 If you need to reinstall the software for some reason, type:
 
 ```
-# cd FPE/testsuite
+# cd tessfpe/testsuite
 # make reinstall
 ```
 
@@ -43,48 +43,82 @@ This will print out `bash` or `tcsh`.
   - If you are running `bash`, type:
 
 ```
-# . FPE/testsuite/venv/bin/activate
+# . tessfpe/testsuite/venv/bin/activate
 ```
 
   - If you are using `tcsh`, type:
 
 ```
-# source FPE/testsuite/venv/bin/activate.csh
+# source tessfpe/testsuite/venv/bin/activate.csh
 ```
 
 If for some reason you need to *reinstall* this software (for instance because there has been a revision), do the following:
 
 ```
-# cd FPE
+# cd tessfpe
 # git pull origin master
 # make reinstall_testsuite
 ```
 
-## CLI Tools
+## Example Session
+The following is an example of a data taking session using the CLI tools described in more detail below.  The example is intended to give a context for how a set of instructions would typically be used.
 
-If you followed the above installation procedure, there will be a directory `FPE/testsuite/venv/bin` containing various scripts useful.
+After power-up:
 
-We describe these tests below:
+```
+# . tessfpe/testsuite/venv/bin/activate
 
-The first script you will have to use is `load_wrapper`, to load the FPE wrapper.
+(venv)# load_wrapper 6.2.3
+FPE_Wrapper-6.2.3.bin loaded successfully ok 
+
+(venv)# upload_fpe_program DolphinDance-1.0.fpe
+Loaded program from DolphinDance-1.0.fpe
+
+(venv) #start_frames
+Starting frames...
+
+```
+Collect data in another terminal window, using tess_obssim. Then
+
+```
+(venv)# stop_frames
+Frames have been stopped and the FPE has been placed in debug mode
+
+(venv)# operating_parameters --set ccd1_parallel_low=-7.5
+(data output)
+
+(venv)# house_keeping
+(data output)
+
+(venv)# start_frames
+etc.
+```
+
+## CLI Tools Description
+
+If you followed the above installation procedure, there will be a directory `tessfpe/scripts` containing various useful scripts. These provide a number of important configuration and test functions. Once the virtual environment is activated, they can be run from anywhere inside /tessfpe, however it is recommended you run them from /tessfpe/testsuite and relocate any generated files to an appropriate storage location.
+
+We describe these functions below.  Note that using the `--help` argument for any script will display the options for that script.
+
+After power up, the FPGA is unconfigured.  Thus, the load_wrapper script must be run.
 
 ### `load_wrapper`
 
-This script loads the wrapper binary for the FPGA.
+This script loads the binary image file for the FPGA, as well as three of the five required memory blocks, namely the register, housekeeping, and CLV memories.
 
-It is necessary to run this script **before** taking images or gathering housekeeping data.
+It is necessary to run this script **before** gathering housekeeping data or running any other scripts.
 
-It first performs some diagnostics to determine if it is necessary to load the wrapper.
+It first performs some diagnostics to determine if it is necessary to load the image file, specifically by checking several key voltages for correct values.
 
-***This script will not load the wrapper another wrapper has been properly loaded.***
+***This script will not load the wrapper (image file) if another wrapper has been properly loaded. However, it can be forced to do so using the `--force` argument listed in help.***
 
 Example Usage:
 
 ```
+# load_wrapper 6.2.3
+FPE_Wrapper-6.2.3.bin loaded successfully ok ✓
 # load_wrapper 6.1.5
-Wrapper version 6.1.5 has successfully been loaded ok
-# load_wrapper 6.1.5
-Housekeeping reports sane values for reference voltages, *NOT* loading wrapper ok
+Housekeeping reports sane values for reference voltages, *NOT* loading wrapper ✓
 ```
 
 ```
@@ -94,20 +128,30 @@ usage: load_wrapper [-h] [--FPE-number [N]] [--debug] wrapper_version
 Load the FPE wrapper
 
 positional arguments:
-  wrapper_version   The version of the wrapper to load. Must be one of either
-                    6.1.1, 6.0.5772, 6.1t.1, 6.1.4, 6.1t.4, 6.1.5, or 6.1t.5
+  fpe_wrapper_binary    Name of a specified binary file to upload; if none
+                        specified defaults to uploading the version: '6.2.3'.
+                        If a known version is specified instead of a file,
+                        that version will be used
 
 optional arguments:
-  -h, --help        show this help message and exit
-  --FPE-number [N]  which FPE to use
-  --debug           Enable debugging output
+  -h, --help            show this help message and exit
+  --wrapper-version WRAPPER_VERSION
+                        The version of the wrapper to load. Must be one of
+                        either 6.1.1, 6.0.5772, 6.1t.1, 6.1.4, 6.1t.4, 6.1.5,
+                        6.1t.5, or 6.2.3
+  --FPE-number [N]      which FPE to use
+  --debug               Enable debugging output
+  --force               Force (re)load the wrapper
+  --dhu-reset           Reset the DHU before loading
 ```
 
 ### `house_keeping`
 
-This script measures the housekeeping and reports it to a table via command line.
+This script collects housekeeping data and reports it to a table via command line.  The default is to provide all 128 analog values, but  it can be given arguments which allow selecting of specific channels, or sets of channels. Conversion to engineering units is automatic.
 
-It also looks up what the reference values should be for the Observatory Simulator when available
+It will also compare the reported values to a specified set of expected values. 
+
+Note also that, when requesting samples > 1, the script reports the standard deviation of the samples for each channel.
 
 Example Usage:
 
@@ -156,11 +200,14 @@ optional arguments:
   --sort                Sort the housekeeping channels
 ```
 
+
 ### `upload_fpe_program`
 
-This script loads a sequencer program to the DHU, written in the sequencer *Domain Specific Language* (DSL).
+This script loads the sequencer and program memories to the FPGA.  It compiles these from an input 'sequencer program' written in the sequencer *Domain Specific Language* (DSL). Such sequencer programs will have file names in the form 'program.fpe'.
 
 See the [Sequencer Domain Specific Language Tutorial](https://github.com/TESScience/tessfpe/wiki/Sequencer-Domain-Specific-Language-Tutorial).
+
+Note: This script does not save the sequencer and program memory block binaries before uploading them.  To do so, use the `compile_fpe_programs` and `compile_fpe_sequences` scripts described below.
 
 Example Usage:
 
@@ -183,10 +230,13 @@ optional arguments:
   --FPE-number [N]  which FPE to use
   --debug           print debugging information
 ```
-
+### `compile_fpe_programs`
+TBD
+### `compile_fpe_sequences`
+TBD
 ### `start_frames`
 
-This script starts running frames.
+This script starts running frames.  Note that capturing pixel data must be done with the tess_obssim program.
 
 Example Usage:
 
@@ -208,13 +258,13 @@ optional arguments:
 
 ### `stop_frames`
 
-This script starts running frames.
+This script stops running frames and puts the FPE back into the Debug state, from which it can receive further commands.
 
 Example Usage:
 
 ```
 # stop_frames
-Frames Stopped...
+Frames have been stopped and the FPE has been placed in debug mode
 ```
 
 ```
@@ -227,7 +277,20 @@ optional arguments:
   -h, --help        show this help message and exit
   --FPE-number [N]  which FPE to use
 ```
-
+### `operating_parameters`
+TBD
+### `compile_operating_parameters`
+TBD
+### `rtd_test`
+TBD
+### `voltage_test`
+TBD
+### `bias_test`
+TBD
+### `frames_running_status`
+TBD
+### `tessfpe_version`
+TBD
 ### `observatory_simulator_version`
 
 This script creates a UDP socket connection to the Observatory Simulator and prints the firmware version number, provided it is turned on and connected:
@@ -236,5 +299,45 @@ Example Usage:
 
 ```
 # observatory_simulator_version
-Observatory Simulator Version 1.7b - Dec  3 2015 11:11:20
+Observatory Simulator Version 1.7d - Feb 29 2016 13:57:59
 ```
+### `digital_house_keeping`
+
+This returns the *digital* housekeeping as reported by the on-board FPGA.
+
+Example Usage:
+
+```
+# digital_house_keeping
+{
+    "charge_pump_ena": 1,
+    "cmd_sbit_err_cnt": 0,
+    "force_status": 0,
+    "frames_xmt": 1,
+    "hsk_samples_per_frame": 32,
+    "hsk_sbit_err_cnt": 0,
+    "hsk_time_btn_samples": 5000,
+    "hsk_time_conv": 16,
+    "hsk_total_samples": 128,
+    "leds_off": 0,
+    "prg_fs_ptr": 0,
+    "seq_sbit_err_cnt": 0,
+    "test_mode": 0,
+    "version": 2004
+}
+```
+
+```
+digital_house_keeping --help
+usage: digital_house_keeping [-h] [--FPE-number [N]]
+
+Get the digital housekeeping data
+
+optional arguments:
+  -h, --help        show this help message and exit
+  --FPE-number [N]  which FPE to use
+```
+### `scan_plot`
+TBD
+### `scan_plots`
+TBD
