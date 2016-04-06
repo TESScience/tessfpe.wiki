@@ -2,6 +2,10 @@ The following documents how to use the Observatory Simulator with the `tessfpe` 
 
 [https://github.com/TESScience/tessfpe/](https://github.com/TESScience/tessfpe/)
 
+The FPE FPGA firmware specification can be found at:
+
+http://snebulos.mit.edu/projects/tess/file_cabinet/1/14011/14011_rD.pdf
+
 ## Installation
 
 The only things that must be installed on the platform prior to using this software are:
