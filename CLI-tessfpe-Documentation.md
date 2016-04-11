@@ -10,7 +10,7 @@ http://snebulos.mit.edu/projects/tess/file_cabinet/1/14011/14011_rD.pdf
 
 To install the latest revision, type at a command line:
 
-```
+```bash
 # pip install git+git://github.com/TESScience/tessfpe.git@6.2.6
 ```
 
