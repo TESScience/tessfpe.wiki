@@ -26,7 +26,7 @@ https://github.com/TESScience/tessfpe/releasesor llvm
 
 To install in a sandboxed environment, run the following commands at command line:
 
-```
+```bash
 # git clone https://github.com/TESScience/tessfpe.git
 # make -C tessfpe install_testsuite
 ```
