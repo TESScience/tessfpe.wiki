@@ -46,7 +46,7 @@ If you need to reinstall the software for some reason, type:
 
 First, you need to determine which shell script you are running.  Type:
 
-```
+```bash
 # ps -p $$ | tail -1 | cut -d ' ' -f7
 ```
 
@@ -54,19 +54,19 @@ This will print out `bash` or `tcsh`.
 
   - If you are running `bash`, type:
 
-```
-# . tessfpe/testsuite/venv/bin/activate
+```bash
+# source tessfpe/testsuite/venv/bin/activate
 ```
 
   - If you are using `tcsh`, type:
 
-```
+```bash
 # source tessfpe/testsuite/venv/bin/activate.csh
 ```
 
 If for some reason you need to *reinstall* this software (for instance because there has been a revision), do the following:
 
-```
+```bash
 # cd tessfpe
 # git pull origin master
 # make reinstall_testsuite
@@ -77,22 +77,22 @@ The following is an example of a data taking session using the CLI tools describ
 
 After power-up:
 
-```
+```bash
 # . tessfpe/testsuite/venv/bin/activate
 
-(venv)# load_wrapper 6.2.3
+#(venv) load_wrapper 6.2.3
 FPE_Wrapper-6.2.3.bin loaded successfully ok 
 
-(venv)# upload_fpe_program DolphinDance-1.0.fpe
+#(venv) upload_fpe_program DolphinDance-1.0.fpe
 Loaded program from DolphinDance-1.0.fpe
 
-(venv) #start_frames
+#(venv) start_frames
 Starting frames...
 
 ```
 Collect data in another terminal window, using tess_obssim. Then
 
-```
+```bash
 (venv)# stop_frames
 Frames have been stopped and the FPE has been placed in debug mode
 
@@ -126,14 +126,14 @@ It first performs some diagnostics to determine if it is necessary to load the i
 
 Example Usage:
 
-```
+```bash
 # load_wrapper 6.2.3
 FPE_Wrapper-6.2.3.bin loaded successfully ok ✓
 # load_wrapper 6.1.5
 Housekeeping reports sane values for reference voltages, *NOT* loading wrapper ✓
 ```
 
-```
+```bash
 # load_wrapper --help
 usage: load_wrapper [-h] [--FPE-number [N]] [--debug] wrapper_version
 
@@ -167,15 +167,14 @@ Note also that, when requesting samples > 1, the script reports the standard dev
 
 Example Usage:
 
-
-```
+```bash
 # house_keeping --samples 20 --channels pt1000_sensor_2
 Samples: 20
                  Expected    Average     STD
 pt1000_sensor_2  -97.4000 C  -95.2357 C  0.0114 C
 ```
 
-```
+```bash
 # house_keeping --samples 20 --channels pt1000_sensor_* --sort
 Samples: 20
                   Expected     Average      STD
@@ -193,7 +192,7 @@ pt1000_sensor_8   45.1600 C    48.8051 C    0.1128 C
 pt1000_sensor_9   48.2300 C    52.0098 C    0.1805 C
 ```
 
-```
+```bash
 # house_keeping --help
 usage: house_keeping [-h] [--FPE-number [N]] [--samples [N]] [--precision [N]]
                      [--channels CHANNELS [CHANNELS ...]] [--debug] [--sort]
@@ -223,12 +222,12 @@ Note: This script does not save the sequencer and program memory block binaries 
 
 Example Usage:
 
-```
+```bash
 # upload_fpe_program program.fpe
 Loaded program from program.fpe
 ```
 
-```
+```bash
 # upload_fpe_program --help
 usage: upload_fpe_program [-h] [--FPE-number [N]] [--debug] [program]
 
@@ -252,12 +251,12 @@ This script starts running frames.  Note that capturing pixel data must be done 
 
 Example Usage:
 
-```
+```bash
 # start_frames
 Starting frames...
 ```
 
-```
+```bash
 # start_frames --help
 usage: start_frames [-h] [--FPE-number [N]]
 
@@ -274,12 +273,12 @@ This script stops running frames and puts the FPE back into the Debug state, fro
 
 Example Usage:
 
-```
+```bash
 # stop_frames
 Frames have been stopped and the FPE has been placed in debug mode
 ```
 
-```
+```bash
 # stop_frames --help
 usage: stop_frames [-h] [--FPE-number [N]]
 
@@ -309,7 +308,7 @@ This script creates a UDP socket connection to the Observatory Simulator and pri
 
 Example Usage:
 
-```
+```bash
 # observatory_simulator_version
 Observatory Simulator Version 1.7d - Feb 29 2016 13:57:59
 ```
@@ -319,7 +318,7 @@ This returns the *digital* housekeeping as reported by the on-board FPGA.
 
 Example Usage:
 
-```
+```bash
 # digital_house_keeping
 {
     "charge_pump_ena": 1,
@@ -339,7 +338,7 @@ Example Usage:
 }
 ```
 
-```
+```bash
 digital_house_keeping --help
 usage: digital_house_keeping [-h] [--FPE-number [N]]
 
