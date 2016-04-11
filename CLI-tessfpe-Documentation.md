@@ -11,10 +11,8 @@ http://snebulos.mit.edu/projects/tess/file_cabinet/1/14011/14011_rD.pdf
 The only things that must be installed on the platform prior to using this software are:
 
 1. A C/C++ compiler, such at gcc or llvm
-2. Python 2.7 and Development Headers
-3. Python [virtualenv](https://virtualenv.readthedocs.org/en/latest/)
-4. [GIT](https://git-scm.com/)
-5. The UNIX [make](http://linux.die.net/man/1/make) utility
+2. [GIT](https://git-scm.com/)
+3. The UNIX [make](http://linux.die.net/man/1/make) utility
 
 To install in a sandboxed environment, run the following commands at command line:
 
