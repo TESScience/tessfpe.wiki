@@ -8,7 +8,15 @@ http://snebulos.mit.edu/projects/tess/file_cabinet/1/14011/14011_rD.pdf
 
 ## Global Installation
 
+To install the latest revision, type at a command line:
 
+```
+# pip install git+git://github.com/TESScience/tessfpe.git@6.2.6
+```
+
+Here `6.2.6` is the latest tagged release.  For more information on releases, see:
+
+https://github.com/TESScience/tessfpe/releases
 
 ## Development Installation
 
