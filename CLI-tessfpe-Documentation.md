@@ -37,7 +37,7 @@ Installation will take some time, since `tessfpe` depends on [numpy](http://www.
 
 If you need to reinstall the software for some reason, type:
 
-```
+```bash
 # cd tessfpe/testsuite
 # make reinstall
 ```
