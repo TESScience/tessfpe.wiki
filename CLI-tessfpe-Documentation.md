@@ -20,16 +20,6 @@ https://github.com/TESScience/tessfpe/releases
 
 ## Development Installation
 
-The only things that must be installed on the platform prior to using this software are:
-
-1. A C/C++ compiler, such at gcc To install the latest revision, type at a command line:
-
-```
-# pip install git+git://github.com/TESScience/tessfpe.git@6.2.6
-```
-
-Here `6.2.6` is the latest tagged release.  For more information on releases, see:
-
 https://github.com/TESScience/tessfpe/releasesor llvm
 2. [GIT](https://git-scm.com/)
 3. The UNIX [make](http://linux.die.net/man/1/make) utility
