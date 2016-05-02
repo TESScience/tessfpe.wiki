@@ -116,6 +116,7 @@ Example Usage:
 ```bash
 # load_wrapper
 FPE_Wrapper-6.2.3.bin loaded successfully ok
+
 # load_wrapper
 Housekeeping reports sane values for reference voltages, *NOT* loading wrapper ok
 ```
@@ -228,10 +229,13 @@ optional arguments:
   --FPE-number [N]  which FPE to use
   --debug           print debugging information
 ```
+
 ### `compile_fpe_programs`
 TBD
+
 ### `compile_fpe_sequences`
 TBD
+
 ### `start_frames`
 
 This script starts running frames.  Note that capturing pixel data must be done with the tess_obssim program.
