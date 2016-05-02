@@ -6,21 +6,9 @@ The FPE FPGA firmware specification can be found at:
 
 http://snebulos.mit.edu/projects/tess/file_cabinet/1/14011/14011_rD.pdf
 
-## Global Installation
-
-To install the latest revision, type at a command line:
-
-```bash
-# pip install git+git://github.com/TESScience/tessfpe.git@6.2.6
-```
-
-Here `6.2.6` is the latest tagged release.  For more information on releases, see:
-
-https://github.com/TESScience/tessfpe/releases
-
 ## Development Installation
 
-https://github.com/TESScience/tessfpe/releasesor llvm
+1. gcc or llvm
 2. [GIT](https://git-scm.com/)
 3. The UNIX [make](http://linux.die.net/man/1/make) utility
 
@@ -55,20 +43,21 @@ This will print out `bash` or `tcsh`.
   - If you are running `bash`, type:
 
 ```bash
-# source tessfpe/testsuite/venv/bin/activate
+# source tessfpe/testsuite/tessfpe/bin/activate
 ```
 
   - If you are using `tcsh`, type:
 
 ```bash
-# source tessfpe/testsuite/venv/bin/activate.csh
+# source tessfpe/testsuite/tessfpe/bin/activate.csh
 ```
 
 If for some reason you need to *reinstall* this software (for instance because there has been a revision), do the following:
 
 ```bash
 # cd tessfpe
-# git pull origin master
+# git fetch --tags
+# git checkout $(git describe --tags `git rev-list --tags --max-count=1`)
 # make reinstall_testsuite
 ```
 
@@ -78,31 +67,31 @@ The following is an example of a data taking session using the CLI tools describ
 After power-up:
 
 ```bash
-# . tessfpe/testsuite/venv/bin/activate
+# . tessfpe/testsuite/tessfpe/bin/activate
 
-#(venv) load_wrapper 6.2.3
+# (tessfpe) load_wrapper
 FPE_Wrapper-6.2.3.bin loaded successfully ok 
 
-#(venv) upload_fpe_program DolphinDance-1.0.fpe
+# (tessfpe) upload_fpe_program DolphinDance-1.0.fpe
 Loaded program from DolphinDance-1.0.fpe
 
-#(venv) start_frames
+# (tessfpe) start_frames
 Starting frames...
-
 ```
-Collect data in another terminal window, using tess_obssim. Then
+
+Collect data in another terminal window, using `tess_obssim`. Then
 
 ```bash
-(venv)# stop_frames
+# (tessfpe) stop_frames
 Frames have been stopped and the FPE has been placed in debug mode
 
-(venv)# operating_parameters --set ccd1_parallel_low=-7.5
-(data output)
+# (tessfpe) operating_parameters --set ccd1_parallel_low=-7.5
+<...data output...>
 
-(venv)# house_keeping
-(data output)
+# (tessfpe) house_keeping
+<...data output...>
 
-(venv)# start_frames
+# (tessfpe) start_frames
 etc.
 ```
 
@@ -118,8 +107,6 @@ After power up, the FPGA is unconfigured.  Thus, the load_wrapper script must be
 
 This script loads the binary image file for the FPGA, as well as three of the five required memory blocks, namely the register, housekeeping, and CLV memories.
 
-It is necessary to run this script **before** gathering housekeeping data or running any other scripts.
-
 It first performs some diagnostics to determine if it is necessary to load the image file, specifically by checking several key voltages for correct values.
 
 ***This script will not load the wrapper (image file) if another wrapper has been properly loaded. However, it can be forced to do so using the `--force` argument listed in help.***
@@ -127,10 +114,10 @@ It first performs some diagnostics to determine if it is necessary to load the i
 Example Usage:
 
 ```bash
-# load_wrapper 6.2.3
-FPE_Wrapper-6.2.3.bin loaded successfully ok ✓
-# load_wrapper 6.1.5
-Housekeeping reports sane values for reference voltages, *NOT* loading wrapper ✓
+# load_wrapper
+FPE_Wrapper-6.2.3.bin loaded successfully ok
+# load_wrapper
+Housekeeping reports sane values for reference voltages, *NOT* loading wrapper ok
 ```
 
 ```bash
@@ -288,20 +275,28 @@ optional arguments:
   -h, --help        show this help message and exit
   --FPE-number [N]  which FPE to use
 ```
+
 ### `operating_parameters`
 TBD
+
 ### `compile_operating_parameters`
 TBD
+
 ### `rtd_test`
 TBD
+
 ### `voltage_test`
 TBD
+
 ### `bias_test`
 TBD
+
 ### `frames_running_status`
 TBD
+
 ### `tessfpe_version`
 TBD
+
 ### `observatory_simulator_version`
 
 This script creates a UDP socket connection to the Observatory Simulator and prints the firmware version number, provided it is turned on and connected:
@@ -348,7 +343,6 @@ optional arguments:
   -h, --help        show this help message and exit
   --FPE-number [N]  which FPE to use
 ```
-### `scan_plot`
-TBD
+
 ### `scan_plots`
 TBD
