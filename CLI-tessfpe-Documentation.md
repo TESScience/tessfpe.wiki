@@ -268,14 +268,14 @@ This script compiles a .fpe file (such as UpAndRunning.fpe), created with the FP
 Example usage:
 
 ```
-compile_fpe_programs UpAndRunning.fpe 
+# compile_fpe_programs UpAndRunning.fpe 
 Wrote /tmp/tmpLzFYEoPrgMem.bin
 ```
 
 The path to the fpe file can be specified, for example
 
 ```
-compile_fpe_programs /Path/UpAndRunning.fpe 
+# compile_fpe_programs /Path/UpAndRunning.fpe 
 Wrote /tmp/tmphqFagvPrgMem.bin
 ```
 
@@ -283,11 +283,11 @@ Wrote /tmp/tmphqFagvPrgMem.bin
 The destination file can be specified, as in
 
 ```
-compile_fpe_programs /Path/UpAndRunning.fpe UpAndRunningPgm.bin
+# compile_fpe_programs /Path/UpAndRunning.fpe UpAndRunningPgm.bin
 Wrote UpAndRunningPgm.bin
 ```
 ```
-compile_fpe_programs --help
+# compile_fpe_programs --help
 usage: compile_fpe_programs [-h] [program] [output_file_name]
 
 Compile the programs from code written in the FPE Sequencer DSL to a binary
@@ -310,14 +310,14 @@ This script compiles a .fpe file (such as UpAndRunning.fpe), created with the FP
 Example usage:
 
 ```
-compile_fpe_sequences UpAndRunning.fpe 
+# compile_fpe_sequences UpAndRunning.fpe 
 Wrote /tmp/tmpyt72ckSeqMem.bin
 ```
 
 The path to the fpe file can be specified, for example
 
 ```
-compile_fpe_sequences /Path/UpAndRunning.fpe 
+# compile_fpe_sequences /Path/UpAndRunning.fpe 
 Wrote /tmp/tmpn4Bc4nSeqMem.bin
 ```
 
@@ -325,12 +325,12 @@ Wrote /tmp/tmpn4Bc4nSeqMem.bin
 The destination file can be specified, as in
 
 ```bash
-compile_fpe_sequences /Path/UpAndRunning.fpe UpAndRunningSeq.bin
+# compile_fpe_sequences /Path/UpAndRunning.fpe UpAndRunningSeq.bin
 Wrote UpAndRunningSeq.bin
 ```
 
 ```bash
-compile_fpe_sequences --help
+# compile_fpe_sequences --help
 usage: compile_fpe_sequences [-h] [program] [output_file_name]
 
 Compile the sequences from code written in the FPE Sequencer DSL to a binary
