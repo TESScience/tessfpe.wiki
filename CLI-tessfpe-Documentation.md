@@ -30,6 +30,14 @@ If you need to reinstall the software for some reason, type:
 # make reinstall
 ```
 
+If for some reason you need to *update and reinstall* this software (for instance because there has been a revision), do the following:
+
+```
+# cd tessfpe
+# git pull origin master
+# make reinstall_testsuite
+```
+
 ## Setting Up the Shell
 
 First, you need to determine which shell script you are running.  Type:
@@ -52,6 +60,7 @@ This will print out `bash` or `tcsh`.
 # source tessfpe/testsuite/tessfpe/bin/activate.csh
 ```
 
+<<<<<<< Updated upstream
 If for some reason you need to *reinstall* this software (for instance because there has been a revision), do the following:
 
 ```bash
@@ -60,22 +69,46 @@ If for some reason you need to *reinstall* this software (for instance because t
 # git checkout $(git describe --tags `git rev-list --tags --max-count=1`)
 # make reinstall_testsuite
 ```
+=======
+>>>>>>> Stashed changes
 
 ## Example Session
 The following is an example of a data taking session using the CLI tools described in more detail below.  The example is intended to give a context for how a set of instructions would typically be used.
 
 After power-up:
 
+<<<<<<< Updated upstream
 ```bash
 # . tessfpe/testsuite/tessfpe/bin/activate
+=======
+```
+# cd ../tessfpe to get into /home/tess/tessfpe
+then
+# . tessfpe/testsuite/venv/bin/activate
+>>>>>>> Stashed changes
 
 # (tessfpe) load_wrapper
 FPE_Wrapper-6.2.3.bin loaded successfully ok 
 
+<<<<<<< Updated upstream
 # (tessfpe) upload_fpe_program DolphinDance-1.0.fpe
 Loaded program from DolphinDance-1.0.fpe
 
 # (tessfpe) start_frames
+=======
+**TBD:  EdM: will sequencers be located in ../Sequencers?**
+Yes or use Joel's convention OR use /home/tess/tessfpe/testsuite/sequencer_program/default_program.fpe
+
+**TBD:  EdM: Where will data be stored?  /TESS/FPE7.0?**
+Yes but use /IB_serial_number/dated folder
+ 
+(venv)# upload_fpe_program DolphinDance-1.0.fpe
+Loaded program from DolphinDance-1.0.fpe
+
+**ADD: cd to storage location**
+
+(venv)# start_frames
+>>>>>>> Stashed changes
 Starting frames...
 ```
 
@@ -97,7 +130,7 @@ etc.
 
 ## CLI Tools Description
 
-If you followed the above installation procedure, there will be a directory `tessfpe/scripts` containing various useful scripts. These provide a number of important configuration and test functions. Once the virtual environment is activated, they can be run from anywhere inside /tessfpe, however it is recommended you run them from /tessfpe/testsuite and relocate any generated files to an appropriate storage location.
+If you followed the above installation procedure, there will be a directory `tessfpe/scripts` containing various useful scripts. These provide a number of important configuration and test functions. Once the virtual environment is activated, they can be run from anywhere, however it is recommended you run them from /tessfpe/testsuite and relocate any generated files to an appropriate storage location.
 
 We describe these functions below.  Note that using the `--help` argument for any script will display the options for that script.
 
@@ -109,13 +142,13 @@ This script loads the binary image file for the FPGA, as well as three of the fi
 
 It first performs some diagnostics to determine if it is necessary to load the image file, specifically by checking several key voltages for correct values.
 
-***This script will not load the wrapper (image file) if another wrapper has been properly loaded. However, it can be forced to do so using the `--force` argument listed in help.***
+***This script will not load the image file if another image file has been properly loaded. However, it can be forced to do so using the `--force` argument listed in the help.***
 
 Example Usage:
 
 ```bash
 # load_wrapper
-FPE_Wrapper-6.2.3.bin loaded successfully ok
+FPE_Wrapper-6.2.4.bin loaded successfully ok
 
 # load_wrapper
 Housekeeping reports sane values for reference voltages, *NOT* loading wrapper ok
@@ -151,7 +184,7 @@ This script collects housekeeping data and reports it to a table via command lin
 
 It will also compare the reported values to a specified set of expected values. 
 
-Note also that, when requesting samples > 1, the script reports the standard deviation of the samples for each channel.
+Note also that, when requesting samples > 1, the script reports the average value and standard deviation of the samples for each channel.
 
 Example Usage:
 
@@ -199,7 +232,6 @@ optional arguments:
   --sort                Sort the housekeeping channels
 ```
 
-
 ### `upload_fpe_program`
 
 This script loads the sequencer and program memories to the FPGA.  It compiles these from an input 'sequencer program' written in the sequencer *Domain Specific Language* (DSL). Such sequencer programs will have file names in the form 'program.fpe'.
@@ -231,11 +263,91 @@ optional arguments:
 ```
 
 ### `compile_fpe_programs`
-TBD
+This script compiles a .fpe file (such as UpAndRunning.fpe), created with the FPE Domain Specific Language, into a program memory binary file which can be uploaded to the FPE FPGA.  Note that this function is performed by the `upload_fpe_program` script before it uploads the memory files.  However, `upload_fpe_program` does not store the compiled binaries.  The `compile_fpe_programs` script was created to allow archiving of program memory binary files.
+
+Example usage:
+
+```
+compile_fpe_programs UpAndRunning.fpe 
+Wrote /tmp/tmpLzFYEoPrgMem.bin
+```
+
+The path to the fpe file can be specified, for example
+
+```
+compile_fpe_programs /Path/UpAndRunning.fpe 
+Wrote /tmp/tmphqFagvPrgMem.bin
+```
+
+
+The destination file can be specified, as in
+
+```
+compile_fpe_programs /Path/UpAndRunning.fpe UpAndRunningPgm.bin
+Wrote UpAndRunningPgm.bin
+```
+```
+compile_fpe_programs --help
+usage: compile_fpe_programs [-h] [program] [output_file_name]
+
+Compile the programs from code written in the FPE Sequencer DSL to a binary
+file.
+
+positional arguments:
+  program           A file containing the sequencer DSL code; if no file is
+                    specified then /dev/stdin is read.
+  output_file_name  A file name for where to write the binary encoding of the
+                    programs specified in the input; if no file is specified
+                    then a random temporary file will be generated.
+
+optional arguments:
+  -h, --help        show this help message and exit
+```
 
 ### `compile_fpe_sequences`
-TBD
+This script compiles a .fpe file (such as UpAndRunning.fpe), created with the FPE Domain Specific Language, into a sequencer memory binary file which can be uploaded to the FPE FPGA.  Note that this function is performed by the `upload_fpe_program` script before it uploads the memory files.  However, `upload_fpe_program` does not store the compiled binaries.  The `compile_fpe_sequences` script was created to allow archiving of sequencer memory binary files.
 
+Example usage:
+
+```
+compile_fpe_sequences UpAndRunning.fpe 
+Wrote /tmp/tmpyt72ckSeqMem.bin
+```
+
+The path to the fpe file can be specified, for example
+
+```
+compile_fpe_sequences /Path/UpAndRunning.fpe 
+Wrote /tmp/tmpn4Bc4nSeqMem.bin
+```
+
+
+The destination file can be specified, as in
+
+```bash
+compile_fpe_sequences /Path/UpAndRunning.fpe UpAndRunningSeq.bin
+Wrote UpAndRunningSeq.bin
+```
+
+```bash
+compile_fpe_sequences --help
+usage: compile_fpe_sequences [-h] [program] [output_file_name]
+
+Compile the sequences from code written in the FPE Sequencer DSL to a binary
+file.
+
+positional arguments:
+  program           A file containing the sequencer DSL code; if no file is
+                    specified then /dev/stdin is read.
+  output_file_name  A file name for where to write the binary encoding of the
+                    sequences specified in the input; if no file is specified
+                    then a random temporary file will be generated.
+
+optional arguments:
+  -h, --help        show this help message and exit
+
+```
+  
 ### `start_frames`
 
 This script starts running frames.  Note that capturing pixel data must be done with the tess_obssim program.
@@ -336,6 +448,8 @@ Example Usage:
     "version": 2004
 }
 ```
+**Useful Tip:**
+Bits 10:6 of the "version" field represent the hard-wired serial number bits of the Interface Board being read.
 
 ```bash
 digital_house_keeping --help
@@ -347,6 +461,12 @@ optional arguments:
   -h, --help        show this help message and exit
   --FPE-number [N]  which FPE to use
 ```
+<<<<<<< Updated upstream
 
 ### `scan_plots`
+=======
+### `scan_plot`
+TBD
+### `./scan_plots.sh`
+>>>>>>> Stashed changes
 TBD
